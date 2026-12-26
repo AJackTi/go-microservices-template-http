@@ -119,7 +119,7 @@ wait_for_http "$BROKER_URL/ping"
 wait_for_http "$FRONTEND_URL/"
 wait_for_http "$MAILPIT_URL/"
 
-curl --fail --silent --show-error "$FRONTEND_URL/" | grep -q "Test microservices"
+curl --fail --silent --show-error "$FRONTEND_URL/" | grep "Test microservices" >/dev/null
 
 log "checking success paths"
 response="$(post_json "/handle" "{\"action\":\"log\",\"log\":{\"name\":\"$RUN_ID\",\"data\":\"http-$RUN_ID\"}}")"
