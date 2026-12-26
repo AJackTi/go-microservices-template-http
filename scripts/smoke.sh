@@ -87,7 +87,7 @@ wait_for_http "$FRONTEND_URL/"
 wait_for_http "$MAILPIT_URL/"
 
 log "checking frontend"
-curl --fail --silent --show-error "$FRONTEND_URL/" | grep -q "Test microservices"
+curl --fail --silent --show-error "$FRONTEND_URL/" | grep "Test microservices" >/dev/null
 
 log "checking broker"
 response="$(post_json "/" '{}')"
